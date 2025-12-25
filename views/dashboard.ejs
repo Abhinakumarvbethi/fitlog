@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard - FitLog</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<%- include("partials/navbar", { active: "dashboard" }) %>
+
+<main class="container">
+  <h1>Your Dashboard</h1>
+
+  <div class="cards">
+    <div class="card">
+      <h2>💪 Workouts</h2>
+      <p><%= totalWorkouts || 0 %> sessions</p>
+    </div>
+
+    <div class="card">
+      <h2>⏱ Workout Time</h2>
+      <p><%= totalMinutes || 0 %> minutes</p>
+    </div>
+
+    <div class="card">
+      <h2>🔥 Calories</h2>
+      <p><%= totalCalories || 0 %> kcal</p>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

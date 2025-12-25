@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Login - FitLog</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body class="auth-wrapper">
+    <!-- ✅ Correct active tab -->
+    <%- include("partials/navbar", { active: "login" }) %>
+
+    <div class="auth-card">
+      <h1>Welcome back 👋</h1>
+      <p>Log in to see your workouts.</p>
+
+      <% if (error) { %>
+        <p style="color: #f97373; margin-bottom: 10px;">
+          <%= error %>
+        </p>
+      <% } %>
+
+      <form action="/login" method="POST">
+        <div class="form-row">
+          <label>Email</label>
+          <input type="email" name="email" required />
+        </div>
+
+        <div class="form-row">
+          <label>Password</label>
+          <input type="password" name="password" required />
+        </div>
+
+        <div class="form-actions" style="justify-content: space-between;">
+          <span style="font-size: 0.85rem;">
+            New here? <a href="/register">Create account</a>
+          </span>
+          <button type="submit" class="btn">Login</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
+

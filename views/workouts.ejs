@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Workouts - FitLog</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body>
+    <!-- ✅ ONE navbar only -->
+    <%- include("partials/navbar", { active: "workouts" }) %>
+
+    <main class="container">
+      <div class="page-header">
+        <h1>Your Workouts <span class="title-icon">💪</span></h1>
+        <a class="btn" href="/workouts/new">+ Add Workout</a>
+      </div>
+
+      <% if (!workouts || workouts.length === 0) { %>
+        <p>No workouts logged yet. Start by adding one!</p>
+      <% } else { %>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Exercise</th>
+              <th>Sets</th>
+              <th>Reps</th>
+              <th>Weight (kg)</th>
+              <th>Duration (min)</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% workouts.forEach(w => { %>
+              <tr>
+                <td><%= w.date.toISOString().split("T")[0] %></td>
+                <td><%= w.exercise_name %></td>
+                <td><%= w.sets || "-" %></td>
+                <td><%= w.reps || "-" %></td>
+                <td><%= w.weight_kg || "-" %></td>
+                <td><%= w.duration_minutes || "-" %></td>
+                <td><%= w.notes || "-" %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <% } %>
+    </main>
+  </body>
+</html>

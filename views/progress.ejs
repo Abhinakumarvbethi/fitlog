@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Progress - FitLog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <%- include("partials/navbar", { active: "progress" }) %>
+
+  <main class="container">
+    <h1>Body Progress 📈</h1>
+
+    <div class="card">
+      <% if (!labels || labels.length === 0) { %>
+        <p>No progress data yet.</p>
+      <% } else { %>
+        <canvas id="weightChart"></canvas>
+      <% } %>
+    </div>
+
+    <div class="card">
+      <h2>Add new entry</h2>
+      <form method="POST" action="/progress">
+        <input type="date" name="date" required>
+        <input type="number" name="weight" step="0.1" placeholder="Weight (kg)" required>
+        <button class="btn" type="submit">Add</button>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const labels = <%- JSON.stringify(labels || []) %>;
+    const data = <%- JSON.stringify(data || []) %>;
+
+    if (labels.length > 0) {
+      new Chart(document.getElementById("weightChart"), {
+        type: "line",
+        data: {
+          labels,
+          datasets: [{
+            label: "Weight (kg)",
+            data,
+            borderColor: "#38bdf8",
+            tension: 0.3
+          }]
+        }
+      });
+    }
+  </script>
+</body>
+</html>

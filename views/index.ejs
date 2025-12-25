@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>FitLog</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body>
+    <!-- ONE navbar only -->
+    <%- include("partials/navbar", { active: "home" }) %>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Track your gym progress like a pro.</h1>
+        <p>Log workouts, measure progress, and stay consistent.</p>
+
+        <div class="hero-actions">
+          <a href="/register" class="btn">Get Started</a>
+          <a href="/login" class="btn btn-secondary">
+            I already have an account
+          </a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

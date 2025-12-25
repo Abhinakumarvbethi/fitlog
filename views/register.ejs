@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Register - FitLog</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body class="auth-wrapper">
+    <!-- ✅ Correct active tab -->
+    <%- include("partials/navbar", { active: "register" }) %>
+
+    <div class="auth-card">
+      <h1>Create account 🏋️</h1>
+      <p>Start tracking your workouts & progress.</p>
+
+      <% if (error) { %>
+        <p style="color: #f97373; margin-bottom: 10px;">
+          <%= error %>
+        </p>
+      <% } %>
+
+      <form action="/register" method="POST">
+        <div class="form-row">
+          <label>Name</label>
+          <input type="text" name="name" required />
+        </div>
+
+        <div class="form-row">
+          <label>Email</label>
+          <input type="email" name="email" required />
+        </div>
+
+        <div class="form-row">
+          <label>Password</label>
+          <input type="password" name="password" required />
+        </div>
+
+        <div class="form-actions" style="justify-content: space-between;">
+          <span style="font-size: 0.85rem;">
+            Already have an account?
+            <a href="/login">Login</a>
+          </span>
+          <button type="submit" class="btn">Sign Up</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
